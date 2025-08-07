@@ -1,0 +1,147 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.nav-div {
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
+  background-color: black;
+}
+.nav-div img {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+}
+.empty-div {
+  flex: 1;
+}
+.login-div {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+.login-div button {
+  background-color: rgb(4, 4, 74);
+  color: white;
+  border: none;
+  border-radius: 22px;
+  text-align: center;
+  padding-left: 10px;
+  padding-right: 10px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-weight: bold;
+}
+.banner-div {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner-div img {
+  object-fit: cover;
+  width: 100pc;
+  height: 30pc;
+}
+
+.dots-wrapper {
+  position: absolute;
+  bottom: 30px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+  justify-content: center;
+  align-items: center;
+}
+
+.dot-div {
+  width: 12px;
+  height: 12px;
+  background-color: black;
+  border-radius: 50%;
+}
+.dot-div.active {
+  background-color: white;
+}
+
+.shop-footer {
+  background-color: #111;
+  color: #eee;
+  padding: 40px 20px 20px 20px;
+  margin-top: 150px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+}
+
+.footer-column h2,
+.footer-column h3 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer-column p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+  color: #fff;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.social-icons img {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #444;
+  font-size: 14px;
+  color: #777;
+}
