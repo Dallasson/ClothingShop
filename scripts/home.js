@@ -11,6 +11,18 @@ const categories = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
+
+
+  const checkoutBtn = document.getElementById("checkout-btn");
+
+  if(checkoutBtn){
+    checkoutBtn.addEventListener("click", () => {
+
+       window.location = "checkout.html";
+
+    });
+  }
+
   getItems("t-shirt");
 
   const navBarDivs = document.querySelectorAll(".nav");
@@ -40,6 +52,14 @@ function showItemDetails(index) {
   const cartDescription = document.getElementById("cart-description");
   const cartPrice = document.getElementById("cart-price");
   const summaryImg = document.getElementById("summary-img");
+  const itemTotalId = document.getElementById("item-total-id");
+  const itemDiscountId = document.getElementById("item-discount-id");
+  const subTotalId = document.getElementById("sub-total-id");
+  const shippingId = document.getElementById("shipping-id");
+  const estimatedTotalId = document.getElementById("estimated-total-id");
+  
+
+
   const url = `https://fakestoreapiserver.reactbd.org/api/products/${newIndex}`;
 
   fetch(url)
@@ -54,15 +74,18 @@ function showItemDetails(index) {
     .then((data) => {
 
     
-
       cartImage.src = data.image;
       cartTitle.textContent = data.title;
       cartBrand.textContent = data.brand;
       cartDescription.textContent = data.description;
       cartPrice.textContent = data.price;
 
+      shippingId.textContent = "$" +  8;
+      itemTotalId.textContent = "$" + data.price;
+      itemDiscountId.textContent = "$0";
+      subTotalId.textContent = "$" +  (parseInt(shippingId.textContent.replace("$",""))  + data.price);
+      estimatedTotalId.textContent =  "$" +  (parseInt(shippingId.textContent.replace("$",""))  + data.price);
 
-      ///////////
       summaryImg.src = data.image;
 
     })
@@ -103,6 +126,7 @@ function getItems(category) {
           const img = document.createElement("img");
           const title = document.createElement("h4");
           title.className = "title";
+          title.style.textAlign = "start";
           const brand = document.createElement("h5");
           brand.className = "brand";
           const oldPrice = document.createElement("h5");
